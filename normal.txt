@@ -1,0 +1,23 @@
+            <div class="gallery-item">
+                <div class="swiper mySwiper">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                            <a href="assets/img/bathroom/bath6/1.jpg" data-fancybox="gallery-5">
+                                <img src="assets/img/bathroom/bath6/1.jpg" alt="Bath 5">
+                            </a>
+                        </div>
+                        <div class="swiper-slide">
+                            <a href="assets/img/bathroom/bath6/2.jpg" data-fancybox="gallery-5">
+                                <img src="assets/img/bathroom/bath6/2.jpg" alt="Bath 5">
+                            </a>
+                        </div>
+                        <div class="swiper-slide">
+                            <a href="assets/img/bathroom/bath6/3.jpg" data-fancybox="gallery-5">
+                                <img src="assets/img/bathroom/bath6/3.jpg" alt="Bath 5">
+                            </a>
+                        </div>
+                    </div>
+                    <div class="swiper-button-next"></div>
+                    <div class="swiper-button-prev"></div>
+                </div>
+            </div>

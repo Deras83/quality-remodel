@@ -11,37 +11,40 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     
+    <!-- Swiper CSS -->
     <link rel="stylesheet" href="css/styles.css">
+
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
 </head>
 <body>
     <!-- Header / Navigation -->
     <header class="header">
-    <nav class="nav">
-        <div class="logo">
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-                <polyline points="9 22 9 12 15 12 15 22"></polyline>
-            </svg>
-            <span>Quality Remodeling</span>
-        </div>
+        <nav class="nav">
+            <div class="logo">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+                <span>Quality Remodeling</span>
+            </div>
 
-        <ul class="nav-links" id="navLinks">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="service.html">Service</a></li>
-            <li><a href="jobs.html">Jobs</a></li>
-        </ul>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="service.html">Service</a></li>
+                <li><a href="jobs.html">Jobs</a></li>
+            </ul>
 
-        <div class="menu-hamburger" id="menuHamburger">
-            <span></span>
-            <span></span>
-            <span></span>
-        </div>
+            <div class="menu-hamburger" id="menuHamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
 
-        <div class="contact-phone">
-            <p>(516) 503-1298</p>
-        </div>
-    </nav>
-</header>
+            <div class="contact-phone">
+                <p>(516) 503-1298</p>
+            </div>
+        </nav>
+    </header>
 
     <!-- Hero Section -->
     <section class="hero" id="home">
@@ -88,45 +91,45 @@
     </section>
 
     <!-- Services Section -->
-   <section class="services" id="service">
-    <h2>Our service</h2>
-    <div class="service-grid">
-        <div class="service-card">
-            <a href="kitchen.html">
-                <div class="service-image" style="background-image: url('assets/img/kitchen/kitchen-card.jpg');">
-                    <div class="service-overlay">
-                        <h3>Kitchen</h3>
+    <section class="services" id="service">
+        <h2>Our service</h2>
+        <div class="service-grid">
+            <div class="service-card">
+                <a href="kitchen.html">
+                    <div class="service-image" style="background-image: url('assets/img/kitchen/kitchen-card.jpg');">
+                        <div class="service-overlay">
+                            <h3>Kitchen</h3>
+                        </div>
                     </div>
-                </div>
-            </a>
+                </a>
+            </div>
+
+            <div class="service-card">
+                <a href="bathroom.html">
+                    <div class="service-image" style="background-image: url('assets/img/bathroom/bathroom-card.jpg');">
+                        <div class="service-overlay">
+                            <h3>Bathroom</h3>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="service-card">
+                <a href="renov.html">
+                    <div class="service-image" style="background-image: url('assets/img/repair/repair-card.jpg');">
+                        <div class="service-overlay">
+                            <h3>Repair<br>and Renovation</h3>
+                        </div>
+                    </div>
+                </a>
+            </div>
         </div>
 
-        <div class="service-card">
-            <a href="bathroom.html">
-                <div class="service-image" style="background-image: url('assets/img/bathroom/bathroom-card.jpg');">
-                    <div class="service-overlay">
-                        <h3>Bathroom</h3>
-                    </div>
-                </div>
+        <div class="button-wrapper">
+            <a href="service.html">
+                <button class="btn-all-service">All service</button>
             </a>
         </div>
-
-        <div class="service-card">
-            <a href="renov.html">
-                <div class="service-image" style="background-image: url('assets/img/repair/repair-card.jpg');">
-                    <div class="service-overlay">
-                        <h3>Repair<br>and Renovation</h3>
-                    </div>
-                </div>
-            </a>
-        </div>
-    </div>
-</section>
-      <div class="button-wrapper">
-    <a href="service.html">
-        <button class="btn-all-service">All service</button>
-    </a>
-</div>
     </section>
 
     <!-- Footer -->
@@ -137,30 +140,46 @@
         </div>
     </footer>
 
-    <script src="js/main.js"></script>
-
+    <!-- 1. Cargar primero la librería de Swiper -->
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-
+    <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
     <script>
+        // Inicialización independiente para carruseles Swiper
+        document.querySelectorAll('.mySwiper').forEach((swiperEl) => {
+            new Swiper(swiperEl, {
+                loop: true,
+                observer: true,
+                observeParents: true,
+                navigation: {
+                    nextEl: swiperEl.querySelector(".swiper-button-next"),
+                    prevEl: swiperEl.querySelector(".swiper-button-prev"),
+                },
+            });
+        });
+
+        // Configuración de Fancybox
+        if (typeof Fancybox !== 'undefined') {
+            Fancybox.bind("[data-fancybox]", {
+                Hash: false,
+                Thumbs: { autoStart: false },
+            });
+        }
+
+        // Menú Hamburguesa (Protegido contra error de null)
         const menuHamburger = document.getElementById('menuHamburger');
         const navLinks = document.getElementById('navLinks');
 
-        // Abre y cierra el menú al tocar la hamburguesa
-        menuHamburger.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
-        });
-
-        // Cierra el menú automáticamente si tocas un enlace (importante para navegación interna)
-        document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', () => {
-                navLinks.classList.remove('active');
+        if (menuHamburger && navLinks) {
+            menuHamburger.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
             });
-        });
+
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('active');
+                });
+            });
+        }
     </script>
 </body>
 </html>
-
-
-
-
-

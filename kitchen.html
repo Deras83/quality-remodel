@@ -358,14 +358,17 @@
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
     <script>
-        const swiper = new Swiper(".mySwiper", {
-            loop: true,
-            observer: true,
-            observeParents: true,
-            navigation: {
-                nextEl: ".swiper-button-next",
-                prevEl: ".swiper-button-prev",
-            },
+        // CÓDIGO NUEVO (Poner en su lugar)
+        document.querySelectorAll('.mySwiper').forEach((swiperEl) => {
+           new Swiper(swiperEl, {
+                loop: true,
+                observer: true,
+                observeParents: true,
+                navigation: {
+                    nextEl: swiperEl.querySelector(".swiper-button-next"),
+                    prevEl: swiperEl.querySelector(".swiper-button-prev"),
+                },
+            });
         });
 
         Fancybox.bind("[data-fancybox]", {
